@@ -8,9 +8,9 @@
   <PropertyGroup>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
     <!-- The core pin; it is also each package's nuspec floor on WoD.Sdk.Beta.Be and the kernel. -->
-    <BackendSdkVersion>11.0.15-beta</BackendSdkVersion>
+    <BackendSdkVersion>11.0.23-beta</BackendSdkVersion>
     <!-- Identity's consumer packages (Auth, Testing): tokens, keys, signals and the principal, never its server. -->
-    <IdentityVersion>11.0.10-beta</IdentityVersion>
+    <IdentityVersion>11.0.12-beta</IdentityVersion>
   </PropertyGroup>
 
   <!-- be sdk: one family, bumped together. The kernel (Result, AppError, IEvent) is the only package the contract takes. -->

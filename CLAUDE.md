@@ -47,4 +47,4 @@ engineering/             ← the HOW
   with the same ordinal and name; never edit an applied one. The service runs on PostgreSQL; SQLite is the tests' speed lane.
 - `Files.Tests.Architecture` is the required architecture tier (zero I/O): kit naming rules over the package assemblies and
   `FilesDbContext`; it runs in the `publish-packages.yml` test gate beside Unit, Integration, Migrations and Conformance.
-- The backend build runs the frontend build (`BuildSpa`), so it needs Node and pnpm; no test tier needs Docker.
+- The backend build runs the frontend build (`BuildSpa`), so it needs Node and pnpm; the PostgreSQL test lane needs Docker.

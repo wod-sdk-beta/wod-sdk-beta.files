@@ -9,7 +9,7 @@ wod-ws/conventions/development/repo/structure/domain-structure.md. Repo deltas:
   namespaces root at `WoD.Sdk.Beta.Be.Files`, and its row joins `engineering/architecture/package-registry.md`.
 - The contract (`Abstractions`) holds no DI registration, options binding or I/O; a new broker member gets a
   conformance case in `packages/Testing` that every implementation passes.
-- Store: PostgreSQL 18 through `DatabaseSettings:ConnectionString` (`DB_CONNECTION` wins); `DatabaseSettings:Provider`
+- Store: PostgreSQL 19 through `DatabaseSettings:ConnectionString` (`DB_CONNECTION` wins); `DatabaseSettings:Provider`
   (`FilesModuleOptions.Provider`) defaults to `Postgres` and takes `Sqlite` only for tests and a local run's
   `appsettings.Local.json`. Tables and enum types carry the `files_` prefix, since a Form 1 consumer applies them beside
   its own. The schema is the migration set `files` (`AddFilesMigrations`, history `files_migration_history`), written

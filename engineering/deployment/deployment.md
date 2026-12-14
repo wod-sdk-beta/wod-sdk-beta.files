@@ -7,7 +7,10 @@ The packages ship separately, from `publish-packages.yml` (`engineering/scripts/
 |---|---|
 | `deploy.yml` | descriptor 2: one service, `fss` (`/health`, 256 MB, `needs: [postgres]`, the typed required key `DatabaseSettings:ConnectionString`, a `data` volume for the bytes); sites `app` (public, primary) and `console` (private), both at `/` and `/api`; `dotnetEnvironment: true` and the `verify` dev check |
 | `Dockerfile` | three stages: build the frontend workspace (`fe-files`, then `apps/web`), publish `service/Files.Api` with its packages and the pages in `wwwroot`, run on `aspnet` with `curl` |
-| `docker-compose.yml` | local verification: the image on its own PostgreSQL (`postgres:18-alpine`), bytes on a named volume, on `http://127.0.0.1:8393` |
+| `docker-compose.yml` | local verification: the image on its own PostgreSQL (`postgres:19-alpine`), bytes on a named volume, on `http://127.0.0.1:8393` |
+
+Stop writers through cutover. Dump the running database, restore into a fresh PostgreSQL 19 volume and verify
+the rows against the existing file bytes. Keep both original volumes until verification succeeds.
 
 ## Contract with Wheelhouse
 
